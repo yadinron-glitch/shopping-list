@@ -3,1192 +3,612 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>רשימת קניות חכמה - Mamram Task</title>
-    <!-- Google Fonts -->
+    <title>עגלת קניות חכמה</title>
+    <!-- פונט Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #f2f4f7;
+            --bg-color: #f1f5f9;
             --card-bg: #ffffff;
-            --text-primary: #1e293b;
-            --text-secondary: #64748b;
-            --primary-color: #2d6a4f;
-            --primary-hover: #1b4332;
-            --primary-light: #e8f5e9;
-            --header-bg: #2d6a4f;
-            --header-text: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --primary-color: #4f46e5;
+            --primary-hover: #4338ca;
             --border-color: #e2e8f0;
-            --category-bg: #2d6a4f;
-            --category-text: #ffffff;
-            --input-bg: #ffffff;
-            --item-hover: #f8fafc;
-            --danger: #ef4444;
-            --accent: #eb5e28;
-            --radius-lg: 12px;
-            --radius-md: 8px;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            --transition: all 0.25s ease;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
         }
 
         [data-theme="dark"] {
             --bg-color: #0f172a;
             --card-bg: #1e293b;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --primary-color: #40916c;
-            --primary-hover: #52b788;
-            --primary-light: #1b2e2b;
-            --header-bg: #1b4332;
-            --header-text: #f8fafc;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
             --border-color: #334155;
-            --category-bg: #2d6a4f;
-            --category-text: #ffffff;
-            --input-bg: #0f172a;
-            --item-hover: #26334d;
-            --shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Rubik', sans-serif;
+            font-family: 'Heebo', 'Poppins', sans-serif;
+            transition: background-color 0.3s, border-color 0.3s, color 0.3s;
         }
 
         body {
             background-color: var(--bg-color);
-            color: var(--text-primary);
+            color: var(--text-color);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            transition: var(--transition);
-            direction: rtl;
         }
 
-        html[dir="ltr"] body {
-            direction: ltr;
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            position: relative;
         }
 
-        /* Top Navigation Header */
-        header {
-            background-color: var(--header-bg);
-            color: var(--header-text);
-            padding: 0 2rem;
-            height: 65px;
+        /* סרגל עליון - שפה ומצב לילה */
+        .top-bar {
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            align-items: center;
+            margin-bottom: 25px;
         }
 
-        .header-brand {
+        .controls {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.3rem;
+            gap: 10px;
+        }
+
+        button.icon-btn {
+            background: var(--border-color);
+            border: none;
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        button.icon-btn:hover {
+            opacity: 0.9;
+        }
+
+        h1 {
+            font-size: 24px;
             font-weight: 700;
         }
 
-        .header-nav {
+        /* טופס הוספה */
+        .input-group {
             display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .nav-link {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            font-weight: 500;
-            padding: 8px 12px;
-            border-radius: var(--radius-md);
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            cursor: pointer;
-        }
-
-        .nav-link:hover, .nav-link.active {
-            color: #ffffff;
-            background-color: rgba(255, 255, 255, 0.15);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
+            flex-direction: column;
             gap: 12px;
+            margin-bottom: 20px;
         }
 
-        .icon-btn {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            padding: 8px 14px;
-            border-radius: 20px;
+        .input-row {
+            position: relative;
+            display: flex;
+            width: 100%;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 16px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-size: 16px;
+            outline: none;
             cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
+        }
+
+        select:focus {
+            border-color: var(--primary-color);
+        }
+
+        .add-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* רשימת השלמה אוטומטית */
+        .autocomplete-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .autocomplete-item {
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .autocomplete-item:hover {
+            background-color: var(--border-color);
+        }
+
+        /* מד התקדמות */
+        .progress-container {
+            background: var(--border-color);
+            border-radius: 10px;
+            height: 10px;
+            width: 100%;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: #10b981;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* קטגוריות ורשימות */
+        .category-block {
+            margin-bottom: 20px;
+            display: none; /* יוצג רק כשיש פריטים */
+        }
+
+        .category-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+
+        .shopping-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .shopping-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: var(--bg-color);
+            border-radius: 8px;
+        }
+
+        .item-text {
             display: flex;
             align-items: center;
-            gap: 6px;
-            transition: var(--transition);
-        }
-
-        .icon-btn:hover {
-            background: rgba(255, 255, 255, 0.25);
-            transform: translateY(-1px);
-        }
-
-        /* Main Container */
-        main {
-            max-width: 850px;
-            width: 95%;
-            margin: 2rem auto;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 16px;
             flex-grow: 1;
         }
 
-        /* View Sections */
-        .view-section {
-            display: none;
-        }
-        .view-section.active {
-            display: block;
-        }
-
-        /* List Header Info */
-        .list-header-card {
-            background-color: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 20px 24px;
-            box-shadow: var(--shadow);
-            margin-bottom: 20px;
-            border: 1px solid var(--border-color);
-        }
-
-        .list-title-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 6px;
-        }
-
-        .list-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .list-date {
-            color: var(--text-secondary);
-            font-size: 0.92rem;
-            margin-bottom: 16px;
-        }
-
-        /* Progress Bar */
-        .progress-container {
-            margin-top: 15px;
-        }
-
-        .progress-text {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--text-secondary);
-        }
-
-        .progress-bar-outer {
-            width: 100%;
-            height: 10px;
-            background-color: var(--border-color);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .progress-bar-inner {
-            height: 100%;
-            width: 0%;
-            background-color: var(--primary-color);
-            transition: width 0.4s ease;
-        }
-
-        /* Input Form Row */
-        .add-item-card {
-            background-color: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 16px;
-            box-shadow: var(--shadow);
-            margin-bottom: 24px;
-            border: 1px solid var(--border-color);
-        }
-
-        .add-form {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .input-group {
-            flex: 1 1 200px;
-        }
-
-        .input-control {
-            width: 100%;
-            padding: 12px 16px;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border-color);
-            background-color: var(--input-bg);
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            outline: none;
-            transition: var(--transition);
-        }
-
-        .input-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px var(--primary-light);
-        }
-
-        .btn-add {
-            background-color: var(--primary-color);
-            color: #ffffff;
-            border: none;
-            padding: 12px 24px;
-            border-radius: var(--radius-md);
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: var(--transition);
-            white-space: nowrap;
-        }
-
-        .btn-add:hover {
-            background-color: var(--primary-hover);
-            transform: translateY(-1px);
-        }
-
-        /* Categories & Items Rendering */
-        .category-group {
-            background-color: var(--card-bg);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            margin-bottom: 20px;
-            border: 1px solid var(--border-color);
-        }
-
-        .category-header {
-            background-color: var(--category-bg);
-            color: var(--category-text);
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-weight: 600;
-            font-size: 1.05rem;
-        }
-
-        .category-header-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .category-count-badge {
-            background-color: rgba(255, 255, 255, 0.22);
-            color: #fff;
-            padding: 2px 10px;
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        .items-list {
-            list-style: none;
-        }
-
-        .item-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 20px;
-            border-bottom: 1px solid var(--border-color);
-            transition: var(--transition);
-        }
-
-        .item-row:last-child {
-            border-bottom: none;
-        }
-
-        .item-row:hover {
-            background-color: var(--item-hover);
-        }
-
-        .item-main {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex: 1;
-        }
-
-        .custom-checkbox {
-            width: 22px;
-            height: 22px;
-            border-radius: 6px;
-            border: 2px solid var(--text-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-            flex-shrink: 0;
-        }
-
-        .item-row.completed .custom-checkbox {
-            background-color: var(--primary-color);
-            border-color: var(--primary-color);
-            color: #fff;
-        }
-
-        .item-title {
-            font-size: 1.05rem;
-            font-weight: 500;
-            transition: var(--transition);
-            word-break: break-word;
-        }
-
-        .item-row.completed .item-title {
+        .item-text.checked {
             text-decoration: line-through;
-            color: var(--text-secondary);
-            opacity: 0.7;
+            color: var(--text-muted);
         }
 
-        .item-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        /* Quantity Counter */
-        .quantity-control {
-            display: flex;
-            align-items: center;
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            background-color: var(--input-bg);
-        }
-
-        .qty-btn {
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            width: 32px;
-            height: 32px;
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
             cursor: pointer;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
+            accent-color: #10b981;
         }
 
-        .qty-btn:hover {
-            background-color: var(--border-color);
-        }
-
-        .qty-value {
-            padding: 0 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            min-width: 24px;
-            text-align: center;
-        }
-
-        .action-icon-btn {
-            background: none;
+        .delete-btn {
+            background: transparent;
             border: none;
-            color: var(--text-secondary);
-            font-size: 1.1rem;
+            color: #ef4444;
             cursor: pointer;
-            padding: 6px;
-            border-radius: 6px;
-            transition: var(--transition);
+            font-size: 16px;
+            font-weight: bold;
+            padding: 4px 8px;
         }
 
-        .action-icon-btn:hover {
-            color: var(--primary-color);
-            background-color: var(--primary-light);
+        .delete-btn:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 4px;
         }
 
-        .action-icon-btn.delete:hover {
-            color: var(--danger);
-            background-color: rgba(239, 68, 68, 0.1);
+        /* תמיכה בשמאל לימין (אנגלית) */
+        body.ltr {
+            direction: ltr;
         }
-
-        /* Empty State Message */
-        .empty-state {
-            text-align: center;
-            padding: 40px 20px;
-            background-color: var(--card-bg);
-            border-radius: var(--radius-lg);
-            border: 1px dashed var(--border-color);
-            color: var(--text-secondary);
-        }
-
-        .empty-state i {
-            font-size: 3rem;
-            margin-bottom: 12px;
-            opacity: 0.4;
-        }
-
-        /* Finish Shopping Button / Bar */
-        .finish-shopping-card {
-            background-color: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            box-shadow: var(--shadow);
-            margin-top: 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-finish {
-            background-color: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 12px 28px;
-            border-radius: var(--radius-md);
-            font-weight: 700;
-            font-size: 1.05rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: var(--transition);
-        }
-
-        .btn-finish:hover {
-            background-color: #d94e1f;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(235, 94, 40, 0.3);
-        }
-
-        /* Modal Popup for Completing Purchase */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .modal-card {
-            background-color: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            width: 90%;
-            max-width: 440px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            transform: translateY(20px);
-            transition: transform 0.25s ease;
-        }
-
-        .modal-overlay.active .modal-card {
-            transform: translateY(0);
-        }
-
-        .modal-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .modal-subtitle {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .btn-secondary {
-            background-color: var(--border-color);
-            color: var(--text-primary);
-            border: none;
-            padding: 10px 20px;
-            border-radius: var(--radius-md);
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-secondary:hover {
-            opacity: 0.85;
-        }
-
-        /* History Table View */
-        .history-card {
-            background-color: var(--card-bg);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-color);
-        }
-
-        .history-item {
-            padding: 16px;
-            border-bottom: 1px solid var(--border-color);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .history-item:last-child {
-            border-bottom: none;
-        }
-
-        .history-amount {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-
-        /* Responsive */
-        @media (max-width: 640px) {
-            header {
-                padding: 0 1rem;
-            }
-            .header-brand span {
-                display: none;
-            }
-            .nav-link span {
-                display: none;
-            }
-            .add-form {
-                flex-direction: column;
-            }
-            .btn-add {
-                justify-content: center;
-            }
-            .finish-shopping-card {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
-            }
+        body.ltr .item-text {
+            flex-direction: row;
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
-    <header>
-        <div class="header-brand">
-            <i class="fa-solid fa-cart-shopping"></i>
-            <span data-i18n="brand">רשימת קניות</span>
-        </div>
-
-        <nav class="header-nav">
-            <a class="nav-link active" onclick="switchTab('list')" id="tab-list">
-                <i class="fa-solid fa-list-check"></i>
-                <span data-i18n="navList">רשימת קניות</span>
-            </a>
-            <a class="nav-link" onclick="switchTab('compare')" id="tab-compare">
-                <i class="fa-solid fa-scale-balanced"></i>
-                <span data-i18n="navCompare">השוואת מחירים</span>
-            </a>
-            <a class="nav-link" onclick="switchTab('history')" id="tab-history">
-                <i class="fa-solid fa-clock-rotate-left"></i>
-                <span data-i18n="navHistory">היסטוריית קניות</span>
-            </a>
-        </nav>
-
-        <div class="header-actions">
-            <!-- Language Switcher -->
-            <button class="icon-btn" onclick="toggleLanguage()" id="lang-btn">
-                <i class="fa-solid fa-globe"></i>
-                <span id="lang-label">EN</span>
-            </button>
-            
-            <!-- Dark Mode Switcher -->
-            <button class="icon-btn" onclick="toggleDarkMode()" id="theme-btn" title="Toggle Dark/Light Mode">
-                <i class="fa-solid fa-moon" id="theme-icon"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Main Container -->
-    <main>
-        
-        <!-- SECTION 1: Active Shopping List -->
-        <div id="view-list" class="view-section active">
-            
-            <!-- List Metadata Card -->
-            <div class="list-header-card">
-                <div class="list-title-row">
-                    <h1 class="list-title">
-                        <span id="list-name-text">הרשימה שלי</span>
-                        <i class="fa-solid fa-pen-to-square action-icon-btn" onclick="editListName()" style="font-size:1.1rem"></i>
-                    </h1>
-                </div>
-                <div class="list-date" id="list-date-display">
-                    <!-- Populated dynamically -->
-                </div>
-
-                <div class="progress-container">
-                    <div class="progress-text">
-                        <span data-i18n="progressLabel">התקדמות בקנייה:</span>
-                        <span id="progress-counter">0/0</span>
-                    </div>
-                    <div class="progress-bar-outer">
-                        <div class="progress-bar-inner" id="progress-bar-fill"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Add Item Form Card -->
-            <div class="add-item-card">
-                <form class="add-form" onsubmit="handleAddItem(event)">
-                    <div class="input-group" style="flex:2;">
-                        <input type="text" id="item-name-input" class="input-control" placeholder="מה להוסיף לרשימה?" required data-i18n-ph="inputPlaceholder">
-                    </div>
-                    <div class="input-group">
-                        <select id="item-category-select" class="input-control">
-                            <option value="produce" data-i18n="catProduce">🥦 ירקות ופירות</option>
-                            <option value="canned" data-i18n="catCanned">📦 שימורים ויבשים</option>
-                            <option value="dairy" data-i18n="catDairy">🧀 מוצרי חלב וביצים</option>
-                            <option value="meat" data-i18n="catMeat">🥩 בשר ודגים</option>
-                            <option value="bakery" data-i18n="catBakery">🥐 לחם ומאפים</option>
-                            <option value="drinks" data-i18n="catDrinks">🥤 משקאות</option>
-                            <option value="cleaning" data-i18n="catCleaning">🧹 חומרי ניקוי</option>
-                            <option value="other" data-i18n="catOther">❓ שונות</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn-add">
-                        <i class="fa-solid fa-plus"></i>
-                        <span data-i18n="addBtn">הוספה</span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Grouped Shopping Items -->
-            <div id="shopping-categories-container">
-                <!-- Dynamically rendered per category -->
-            </div>
-
-            <!-- Bottom Finish Shopping Bar -->
-            <div class="finish-shopping-card" id="finish-card">
-                <div>
-                    <h3 style="font-size:1.1rem; font-weight:700;" data-i18n="finishTitle">סיימת את הקנייה?</h3>
-                    <p style="color:var(--text-secondary); font-size:0.9rem;" data-i18n="finishSub">הזן את סכום הקנייה כדי לשמור בהיסטוריית הקניות.</p>
-                </div>
-                <button class="btn-finish" onclick="openFinishModal()">
-                    <i class="fa-solid fa-circle-check"></i>
-                    <span data-i18n="finishBtn">סיום קנייה</span>
-                </button>
-            </div>
-
-        </div>
-
-        <!-- SECTION 2: Price Comparison Placeholder -->
-        <div id="view-compare" class="view-section">
-            <div class="history-card" style="text-align:center; padding: 50px 20px;">
-                <i class="fa-solid fa-scale-balanced" style="font-size:3.5rem; color:var(--primary-color); margin-bottom:15px;"></i>
-                <h2 data-i18n="compareTitle">השוואת מחירים ברשתות</h2>
-                <p style="color:var(--text-secondary); margin-top:10px;" data-i18n="compareDesc">פיצ'ר זה מאפשר להשוות את הרשימה הנוכחית בין רשתות המזון השונות.</p>
-            </div>
-        </div>
-
-        <!-- SECTION 3: Shopping History -->
-        <div id="view-history" class="view-section">
-            <div class="history-card">
-                <h2 style="margin-bottom:20px;" data-i18n="historyHeader">היסטוריית קניות שמורות</h2>
-                <div id="history-list-container">
-                    <!-- History items rendered here -->
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Modal: Finish Shopping & Amount Entry -->
-    <div class="modal-overlay" id="finish-modal">
-        <div class="modal-card">
-            <h2 class="modal-title" data-i18n="modalTitle">סכום קנייה כולל</h2>
-            <p class="modal-subtitle" data-i18n="modalSub">אנא הזן את הסכום הכולל של הקנייה בשקלים (₪):</p>
-            
-            <input type="number" step="0.01" id="total-amount-input" class="input-control" placeholder="0.00 ₪" autofocus>
-
-            <div class="modal-actions">
-                <button class="btn-secondary" onclick="closeFinishModal()" data-i18n="cancel">ביטול</button>
-                <button class="btn-finish" onclick="completeShoppingProcess()" data-i18n="saveAndClear">שמור וסגור רשימה</button>
-            </div>
+<div class="container">
+    <div class="top-bar">
+        <h1 id="title">עגלת הקניות שלי</h1>
+        <div class="controls">
+            <button class="icon-btn" id="lang-btn" onclick="toggleLanguage()">EN</button>
+            <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">🌙</button>
         </div>
     </div>
 
-    <!-- JavaScript Logic -->
-    <script>
-        /* Categorization Data & Icons Map */
-        const CATEGORY_MAP = {
-            produce: { id: 'produce', icon: 'fa-basket-shopping', color: '#2d6a4f', nameHe: 'ירקות ופירות', nameEn: 'Fruits & Vegetables' },
-            canned: { id: 'canned', icon: 'fa-box-archive', color: '#2d6a4f', nameHe: 'שימורים ויבשים', nameEn: 'Canned & Dry Goods' },
-            dairy: { id: 'dairy', icon: 'fa-cheese', color: '#2d6a4f', nameHe: 'מוצרי חלב וביצים', nameEn: 'Dairy & Eggs' },
-            meat: { id: 'meat', icon: 'fa-drumstick-bite', color: '#2d6a4f', nameHe: 'בשר ודגים', nameEn: 'Meat & Fish' },
-            bakery: { id: 'bakery', icon: 'fa-bread-slice', color: '#2d6a4f', nameHe: 'לחם ומאפים', nameEn: 'Bakery & Bread' },
-            drinks: { id: 'drinks', icon: 'fa-bottle-water', color: '#2d6a4f', nameHe: 'משקאות', nameEn: 'Beverages' },
-            cleaning: { id: 'cleaning', icon: 'fa-spray-can-sparkles', color: '#2d6a4f', nameHe: 'חומרי ניקוי', nameEn: 'Cleaning Products' },
-            other: { id: 'other', icon: 'fa-icons', color: '#2d6a4f', nameHe: 'שונות', nameEn: 'Other Items' }
-        };
+    <!-- טופס הוספה -->
+    <div class="input-group">
+        <div class="input-row">
+            <input type="text" id="item-input" placeholder="הקלד מוצר (למשל: עגבנייה)..." oninput="showSuggestions(this.value)" autocomplete="off">
+            <div id="autocomplete-box" class="autocomplete-list"></div>
+        </div>
+        
+        <select id="category-input">
+            <option value="" disabled selected id="opt-placeholder">-- בחר קטגוריה... --</option>
+            <option value="fruits" id="opt-fruits">ירקות ופירות</option>
+            <option value="dairy" id="opt-dairy">חלבי וביצים</option>
+            <option value="bakery" id="opt-bakery">מאפים ולחם</option>
+            <option value="meat" id="opt-meat">בשר ודגים</option>
+            <option value="dry" id="opt-dry">יבשים ושימורים</option>
+            <option value="other" id="opt-other">אחר</option>
+        </select>
+        
+        <button class="add-btn" id="add-btn" onclick="addItem()">הוסף לרשימה</button>
+    </div>
 
-        /* Translation Dictionary (Hebrew / English) */
-        const TRANSLATIONS = {
-            he: {
-                brand: "רשימת קניות",
-                navList: "רשימת קניות",
-                navCompare: "השוואת מחירים",
-                navHistory: "היסטוריית קניות",
-                progressLabel: "התקדמות בקנייה:",
-                inputPlaceholder: "מה להוסיף לרשימה?",
-                addBtn: "+ הוספה",
-                catProduce: "🥦 ירקות ופירות",
-                catCanned: "📦 שימורים ויבשים",
-                catDairy: "🧀 מוצרי חלב וביצים",
-                catMeat: "🥩 בשר ודגים",
-                catBakery: "🥐 לחם ומאפים",
-                catDrinks: "🥤 משקאות",
-                catCleaning: "🧹 חומרי ניקוי",
-                catOther: "❓ שונות",
-                finishTitle: "סיימת את הקנייה?",
-                finishSub: "הזן את סכום הקנייה כדי לשמור בהיסטוריה.",
-                finishBtn: "סיום קנייה",
-                modalTitle: "סכום קנייה כולל",
-                modalSub: "אנא הזן את הסכום הכולל של הקנייה בשקלים (₪):",
-                cancel: "ביטול",
-                saveAndClear: "שמור וסיים",
-                compareTitle: "השוואת מחירים ברשתות",
-                compareDesc: "פיצ'ר זה מאפשר להשוות את הרשימה הנוכחית בין רשתות המזון השונות.",
-                historyHeader: "היסטוריית קניות שמורות",
-                emptyList: "הרשימה שלכם ריקה לחלוטין! הוסיפו פריט ראשון למעלה.",
-                emptyHistory: "אין עדיין קניות שנשמרו בהיסטוריה.",
-                openedOn: "נפתחה ב-",
-                defaultListName: "הרשימה שלי"
-            },
-            en: {
-                brand: "Shopping List",
-                navList: "Shopping List",
-                navCompare: "Price Compare",
-                navHistory: "History",
-                progressLabel: "Progress:",
-                inputPlaceholder: "What to add to the list?",
-                addBtn: "+ Add",
-                catProduce: "🥦 Fruits & Vegetables",
-                catCanned: "📦 Canned & Dry Goods",
-                catDairy: "🧀 Dairy & Eggs",
-                catMeat: "🥩 Meat & Fish",
-                catBakery: "🥐 Bakery & Bread",
-                catDrinks: "🥤 Beverages",
-                catCleaning: "🧹 Cleaning Products",
-                catOther: "❓ Other",
-                finishTitle: "Done Shopping?",
-                finishSub: "Enter total spent to store in history.",
-                finishBtn: "Finish Shopping",
-                modalTitle: "Total Purchase Amount",
-                modalSub: "Please enter the total spent in NIS (₪):",
-                cancel: "Cancel",
-                saveAndClear: "Save & Clear List",
-                compareTitle: "Supermarket Price Comparison",
-                compareDesc: "Compare your active basket across major retail chains.",
-                historyHeader: "Saved Shopping History",
-                emptyList: "Your shopping list is empty! Add an item above.",
-                emptyHistory: "No saved history entries yet.",
-                openedOn: "Opened on ",
-                defaultListName: "My Shopping List"
-            }
-        };
+    <!-- מד התקדמות -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
 
-        /* Application State Variables */
-        let appState = {
-            lang: localStorage.getItem('shopping_lang') || 'he',
-            theme: localStorage.getItem('shopping_theme') || 'light',
-            listName: localStorage.getItem('shopping_list_name') || 'הרשימה שלי',
-            createdAt: localStorage.getItem('shopping_created_at') || new Date().toISOString(),
-            items: JSON.parse(localStorage.getItem('shopping_items')) || [],
-            history: JSON.parse(localStorage.getItem('shopping_history')) || []
-        };
+    <!-- בלוקים של קטגוריות -->
+    <div id="categories-container">
+        <div class="category-block" id="cat-fruits">
+            <div class="category-title" id="title-fruits">ירקות ופירות</div>
+            <ul class="shopping-list" id="list-fruits"></ul>
+        </div>
+        <div class="category-block" id="cat-dairy">
+            <div class="category-title" id="title-dairy">חלבי וביצים</div>
+            <ul class="shopping-list" id="list-dairy"></ul>
+        </div>
+        <div class="category-block" id="cat-bakery">
+            <div class="category-title" id="title-bakery">מאפים ולחם</div>
+            <ul class="shopping-list" id="list-bakery"></ul>
+        </div>
+        <div class="category-block" id="cat-meat">
+            <div class="category-title" id="title-meat">בשר ודגים</div>
+            <ul class="shopping-list" id="list-meat"></ul>
+        </div>
+        <div class="category-block" id="cat-dry">
+            <div class="category-title" id="title-dry">יבשים ושימורים</div>
+            <ul class="shopping-list" id="list-dry"></ul>
+        </div>
+        <div class="category-block" id="cat-other">
+            <div class="category-title" id="title-other">אחר</div>
+            <ul class="shopping-list" id="list-other"></ul>
+        </div>
+    </div>
+</div>
 
-        /* Initialize Application */
-        document.addEventListener('DOMContentLoaded', () => {
-            applyTheme(appState.theme);
-            applyLanguage(appState.lang);
-            renderList();
-            renderHistory();
+<script>
+    // מאגר מוצרים ענק לסופר להשלמה אוטומטית (מפתחות בעברית ובאנגלית)
+    const productDatabase = {
+        he: [
+            "עגבנייה", "עגבניות שרי", "מלפפון", "חסה", "בצל", "תפוח אדמה", "גזר", "פלפל קטשופ", "פלפל אדום", "שום", "קישוא", "חציל", "תפוח", "בננה", "תפוז", "ענבים", "אבטיח",
+            "חלב", "גבינה צהובה", "גבינה לבנה", "קוטג'", "יוגורט", "חמאה", "שמנת חמוצה", "שמנת מתוקה", "שוקו", "מעדן שוקולד", "ביצים",
+            "לחם פרוס", "לחם אחיד", "פיתות", "לחמניות", "חלה לשבת", "בגט", "קרואסון", "עוגיות", "עוגה",
+            "חזה עוף", "בשר טחון", "שניצל", "סטייק", "נקניקיות", "דג סלמון", "טונה בשימורים", "פילץ דג",
+            "אורז", "פסטה", "פתיתים", "קוסקוס", "קמח", "סוכר", "מלח", "שמן קנולה", "שמן זית", "רסק עגבניות", "תירס בשימורים", "זיתים", "קורנפלקס",
+            "שוקולד", "במבה", "תפוצ'יפס", "קוקה קולה", "מים מינרליים", "מיץ תפוזים", "קפה", "תורכיה", "תה", "סבון", "נייר טואלט"
+        ],
+        en: [
+            "Tomato", "Cherry Tomatoes", "Cucumber", "Lettuce", "Onion", "Potato", "Carrot", "Red Pepper", "Garlic", "Zucchini", "Eggplant", "Apple", "Banana", "Orange", "Grapes", "Watermelon",
+            "Milk", "Yellow Cheese", "White Cheese", "Cottage Cheese", "Yogurt", "Butter", "Sour Cream", "Sweet Cream", "Chocolate Milk", "Eggs",
+            "Sliced Bread", "Pita Bread", "Buns", "Challah", "Baguette", "Croissant", "Cookies", "Cake",
+            "Chicken Breast", "Minced Meat", "Schnitzel", "Steak", "Sausages", "Salmon", "Canned Tuna",
+            "Rice", "Pasta", "Flour", "Sugar", "Salt", "Canola Oil", "Olive Oil", "Tomato Paste", "Canned Corn", "Olives", "Cereal",
+            "Chocolate", "Bamba", "Potato Chips", "Coca Cola", "Mineral Water", "Orange Juice", "Coffee", "Tea", "Soap", "Toilet Paper"
+        ]
+    };
+
+    let items = [];
+    let currentLang = 'he';
+
+    // מילון שפות לבקשת המורה (תרגום מלא לכל רכיב)
+    const translations = {
+        he: {
+            title: "עגלת הקניות שלי",
+            placeholder: "הקלד מוצר (למשל: עגבנייה)...",
+            optPlaceholder: "-- בחר קטגוריה... --",
+            optFruits: "ירקות ופירות",
+            optDairy: "חלבי וביצים",
+            optBakery: "מאפים ולחם",
+            optMeat: "בשר ודגים",
+            optDry: "יבשים ושימורים",
+            optOther: "אחר",
+            addBtn: "הוסף לרשימה",
+            alertSelectCat: "אנא בחר קטגוריה עבור המוצר!",
+            alertEnterItem: "אנא הקלד שם של מוצר!"
+        },
+        en: {
+            title: "My Shopping List",
+            placeholder: "Type a product (e.g., Tomato)...",
+            optPlaceholder: "-- Select Category... --",
+            optFruits: "Fruits & Vegetables",
+            optDairy: "Dairy & Eggs",
+            optBakery: "Bakery & Bread",
+            optMeat: "Meat & Fish",
+            optDry: "Dry Goods & Cans",
+            optOther: "Other",
+            addBtn: "Add to List",
+            alertSelectCat: "Please select a category for the product!",
+            alertEnterItem: "Please type a product name!"
+        }
+    };
+
+    // פונקציית תצוגת השלמה אוטומטית
+    function showSuggestions(val) {
+        const box = document.getElementById('autocomplete-box');
+        box.innerHTML = '';
+        if (!val) {
+            box.style.display = 'none';
+            return;
+        }
+
+        const filtered = productDatabase[currentLang].filter(item => 
+            item.toLowerCase().includes(val.toLowerCase())
+        );
+
+        if (filtered.length === 0) {
+            box.style.display = 'none';
+            return;
+        }
+
+        filtered.forEach(suggested => {
+            const div = document.createElement('div');
+            div.className = 'autocomplete-item';
+            div.innerText = suggested;
+            div.onclick = function() {
+                document.getElementById('item-input').value = suggested;
+                box.style.display = 'none';
+                
+                // התאמת קטגוריה אוטומטית לפי המאגר (בונוס חווית משתמש!)
+                autoSelectCategory(suggested);
+            };
+            box.appendChild(div);
         });
 
-        /* Persistence Helper */
-        function saveToStorage() {
-            localStorage.setItem('shopping_items', JSON.stringify(appState.items));
-            localStorage.setItem('shopping_history', JSON.stringify(appState.history));
-            localStorage.setItem('shopping_list_name', appState.listName);
-            localStorage.setItem('shopping_created_at', appState.createdAt);
-            localStorage.setItem('shopping_lang', appState.lang);
-            localStorage.setItem('shopping_theme', appState.theme);
+        box.style.display = 'block';
+    }
+
+    // סגירת רשימת ההשלמה האוטומטית בלחיצה מחוץ לתיבה
+    document.addEventListener('click', function(e) {
+        if (e.target.id !== 'item-input') {
+            document.getElementById('autocomplete-box').style.display = 'none';
+        }
+    });
+
+    // בונוס חכם: מנחש לבד את הקטגוריה לפי בחירת המוצר המוכר
+    function autoSelectCategory(product) {
+        const select = document.getElementById('category-input');
+        const p = product.toLowerCase();
+        
+        if (["עגבנ", "מלפפ", "חס", "בצ", "תפו", "גז", "פלפ", "שו", "קיש", "חצ", "תפ", "בנ", "תפז", "ענב", "אבט", "tomato", "cucumber", "lettuce", "onion", "potato", "carrot", "pepper", "garlic", "apple", "banana", "orange", "grapes", "watermelon"].some(sub => p.includes(sub))) {
+            select.value = "fruits";
+        } else if (["חל", "גבי", "קוט", "יוג", "חמ", "שמנ", "שוקו", "ביצ", "milk", "cheese", "yogurt", "butter", "cream", "eggs"].some(sub => p.includes(sub))) {
+            select.value = "dairy";
+        } else if (["לחם", "פית", "לחמ", "חל", "בג", "קרו", "עוג", "bread", "pita", "buns", "challah", "baguette", "croissant", "cookies", "cake"].some(sub => p.includes(sub))) {
+            select.value = "bakery";
+        } else if (["עוף", "בשר", "שני", "סטיי", "נקנ", "דג", "טונ", "chicken", "meat", "schnitzel", "steak", "sausage", "salmon", "tuna"].some(sub => p.includes(sub))) {
+            select.value = "meat";
+        } else if (["אורז", "פס", "פת", "קוס", "קמח", "סוכ", "מלח", "שמן", "רסק", "תיר", "זית", "קור", "rice", "pasta", "flour", "sugar", "salt", "oil", "corn", "olives", "cereal"].some(sub => p.includes(sub))) {
+            select.value = "dry";
+        } else {
+            select.value = "other";
+        }
+    }
+
+    // הוספת פריט
+    function addItem() {
+        const input = document.getElementById('item-input');
+        const categoryInput = document.getElementById('category-input');
+        const text = input.value.trim();
+        const category = categoryInput.value;
+
+        if (!text) {
+            alert(translations[currentLang].alertEnterItem);
+            return;
+        }
+        if (!category) {
+            alert(translations[currentLang].alertSelectCat);
+            return;
         }
 
-        /* Language Switching Function */
-        function toggleLanguage() {
-            appState.lang = appState.lang === 'he' ? 'en' : 'he';
-            saveToStorage();
-            applyLanguage(appState.lang);
-            renderList();
-            renderHistory();
+        const item = {
+            id: Date.now(),
+            text: text,
+            category: category,
+            checked: false
+        };
+
+        items.push(item);
+        
+        // איפוס חכם של הטופס למצב התחלתי (ידידותי למשתמש!)
+        input.value = '';
+        categoryInput.value = ''; // מחזיר ל-"בחר קטגוריה..."
+        
+        render();
+    }
+
+    // מחיקת פריט
+    function deleteItem(id) {
+        items = items.filter(item => item.id !== id);
+        render();
+    }
+
+    // סימון פריט כנקנה
+    function toggleCheck(id) {
+        const item = items.find(item => item.id === id);
+        if (item) {
+            item.checked = !item.checked;
         }
+        render();
+    }
 
-        function applyLanguage(lang) {
-            document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
-            document.documentElement.lang = lang;
-            document.getElementById('lang-label').innerText = lang === 'he' ? 'EN' : 'עברית';
+    // רינדור והצגת הרשימות על המסך
+    function render() {
+        // רשימת הקטגוריות הקיימות
+        const categoryIds = ['fruits', 'dairy', 'bakery', 'meat', 'dry', 'other'];
+        
+        // איפוס כל הרשימות ומחבוא הבלוקים שלהן
+        categoryIds.forEach(cat => {
+            document.getElementById(`list-${cat}`).innerHTML = '';
+            document.getElementById(`cat-${cat}`).style.display = 'none';
+        });
 
-            // Translate static nodes
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (TRANSLATIONS[lang][key]) {
-                    el.innerText = TRANSLATIONS[lang][key];
-                }
-            });
+        // ספירה לצורך עדכון מד ההתקדמות
+        let totalCount = items.length;
+        let checkedCount = 0;
 
-            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-                const key = el.getAttribute('data-i18n-ph');
-                if (TRANSLATIONS[lang][key]) {
-                    el.placeholder = TRANSLATIONS[lang][key];
-                }
-            });
+        items.forEach(item => {
+            if (item.checked) checkedCount++;
 
-            updateDateDisplay();
-        }
+            const li = document.createElement('li');
+            li.className = 'shopping-item';
 
-        /* Dark / Light Theme Toggle */
-        function toggleDarkMode() {
-            appState.theme = appState.theme === 'light' ? 'dark' : 'light';
-            saveToStorage();
-            applyTheme(appState.theme);
-        }
+            const textSpan = document.createElement('span');
+            textSpan.className = `item-text ${item.checked ? 'checked' : ''}`;
+            textSpan.onclick = () => toggleCheck(item.id);
 
-        function applyTheme(theme) {
-            document.documentElement.setAttribute('data-theme', theme);
-            const icon = document.getElementById('theme-icon');
-            if (theme === 'dark') {
-                icon.className = 'fa-solid fa-sun';
-            } else {
-                icon.className = 'fa-solid fa-moon';
-            }
-        }
-
-        /* Tab Switcher */
-        function switchTab(tabId) {
-            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-            document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-
-            document.getElementById(`tab-${tabId}`).classList.add('active');
-            document.getElementById(`view-${tabId}`).classList.add('active');
-        }
-
-        /* Date Formatting */
-        function updateDateDisplay() {
-            const dateObj = new Date(appState.createdAt);
-            const dateOptions = { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
-            const formattedDate = dateObj.toLocaleDateString(appState.lang === 'he' ? 'he-IL' : 'en-US', dateOptions);
-            const prefix = TRANSLATIONS[appState.lang].openedOn;
-            
-            document.getElementById('list-date-display').innerText = `${prefix} ${formattedDate}`;
-            document.getElementById('list-name-text').innerText = appState.listName;
-        }
-
-        /* Edit List Name */
-        function editListName() {
-            const newName = prompt(appState.lang === 'he' ? 'הכנס שם חדש לרשימה:' : 'Enter list name:', appState.listName);
-            if (newName && newName.trim()) {
-                appState.listName = newName.trim();
-                saveToStorage();
-                updateDateDisplay();
-            }
-        }
-
-        /* Add Item Handler */
-        function handleAddItem(event) {
-            event.preventDefault();
-            const nameInput = document.getElementById('item-name-input');
-            const catSelect = document.getElementById('item-category-select');
-
-            const name = nameInput.value.trim();
-            const category = catSelect.value;
-
-            if (!name) return;
-
-            const newItem = {
-                id: Date.now().toString(),
-                name: name,
-                category: category,
-                quantity: 1,
-                completed: false
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = item.checked;
+            checkbox.onclick = (e) => {
+                e.stopPropagation(); // מונע קליק כפול
+                toggleCheck(item.id);
             };
 
-            appState.items.push(newItem);
-            saveToStorage();
-            renderList();
+            const label = document.createElement('span');
+            label.innerText = item.text;
 
-            nameInput.value = '';
-            nameInput.focus();
+            textSpan.appendChild(checkbox);
+            textSpan.appendChild(label);
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.innerText = '✕';
+            deleteBtn.onclick = () => deleteItem(item.id);
+
+            li.appendChild(textSpan);
+            li.appendChild(deleteBtn);
+
+            // הוספה לרשימה המתאימה והצגת הבלוק
+            document.getElementById(`list-${item.category}`).appendChild(li);
+            document.getElementById(`cat-${item.category}`).style.display = 'block';
+        });
+
+        // עדכון מד התקדמות
+        const progressBar = document.getElementById('progress-bar');
+        const percentage = totalCount === 0 ? 0 : (checkedCount / totalCount) * 100;
+        progressBar.style.width = `${percentage}%`;
+    }
+
+    // שינוי שפה (עברית / אנגלית)
+    function toggleLanguage() {
+        currentLang = currentLang === 'he' ? 'en' : 'he';
+        
+        // עדכון טקסטים
+        document.getElementById('title').innerText = translations[currentLang].title;
+        document.getElementById('item-input').placeholder = translations[currentLang].placeholder;
+        document.getElementById('add-btn').innerText = translations[currentLang].addBtn;
+        document.getElementById('lang-btn').innerText = currentLang === 'he' ? 'EN' : 'HE';
+
+        // עדכון אופציות הסלקט
+        document.getElementById('opt-placeholder').innerText = translations[currentLang].optPlaceholder;
+        document.getElementById('opt-fruits').innerText = translations[currentLang].optFruits;
+        document.getElementById('opt-dairy').innerText = translations[currentLang].optDairy;
+        document.getElementById('opt-bakery').innerText = translations[currentLang].optBakery;
+        document.getElementById('opt-meat').innerText = translations[currentLang].optMeat;
+        document.getElementById('opt-dry').innerText = translations[currentLang].optDry;
+        document.getElementById('opt-other').innerText = translations[currentLang].optOther;
+
+        // עדכון כותרות הבלוקים
+        document.getElementById('title-fruits').innerText = translations[currentLang].optFruits;
+        document.getElementById('title-dairy').innerText = translations[currentLang].optDairy;
+        document.getElementById('title-bakery').innerText = translations[currentLang].optBakery;
+        document.getElementById('title-meat').innerText = translations[currentLang].optMeat;
+        document.getElementById('title-dry').innerText = translations[currentLang].optDry;
+        document.getElementById('title-other').innerText = translations[currentLang].optOther;
+
+        // שינוי כיוון האתר (RTL / LTR)
+        if (currentLang === 'en') {
+            document.body.classList.add('ltr');
+            document.body.dir = 'ltr';
+        } else {
+            document.body.classList.remove('ltr');
+            document.body.dir = 'rtl';
         }
+    }
 
-        /* Toggle Checkbox Completion */
-        function toggleItemCompletion(itemId) {
-            const item = appState.items.find(i => i.id === itemId);
-            if (item) {
-                item.completed = !item.completed;
-                saveToStorage();
-                renderList();
-            }
+    // שינוי עיצוב לילה / יום
+    function toggleTheme() {
+        const body = document.body;
+        const themeBtn = document.getElementById('theme-btn');
+        
+        if (body.getAttribute('data-theme') === 'dark') {
+            body.removeAttribute('data-theme');
+            themeBtn.innerText = '🌙';
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            themeBtn.innerText = '☀️';
         }
+    }
+</script>
 
-        /* Quantity Adjusters */
-        function changeQuantity(itemId, delta) {
-            const item = appState.items.find(i => i.id === itemId);
-            if (item) {
-                item.quantity += delta;
-                if (item.quantity < 1) item.quantity = 1;
-                saveToStorage();
-                renderList();
-            }
-        }
-
-        /* Edit Item Name */
-        function editItem(itemId) {
-            const item = appState.items.find(i => i.id === itemId);
-            if (item) {
-                const updatedName = prompt(appState.lang === 'he' ? 'ערוך שם פריט:' : 'Edit item name:', item.name);
-                if (updatedName && updatedName.trim()) {
-                    item.name = updatedName.trim();
-                    saveToStorage();
-                    renderList();
-                }
-            }
-        }
-
-        /* Delete Item */
-        function deleteItem(itemId) {
-            appState.items = appState.items.filter(i => i.id !== itemId);
-            saveToStorage();
-            renderList();
-        }
-
-        /* Render Main Grouped Shopping List */
-        function renderList() {
-            const container = document.getElementById('shopping-categories-container');
-            container.innerHTML = '';
-
-            if (appState.items.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fa-solid fa-basket-shopping"></i>
-                        <p>${TRANSLATIONS[appState.lang].emptyList}</p>
-                    </div>
-                `;
-                updateProgress(0, 0);
-                return;
-            }
-
-            // Group items by category
-            const grouped = {};
-            appState.items.forEach(item => {
-                if (!grouped[item.category]) {
-                    grouped[item.category] = [];
-                }
-                grouped[item.category].push(item);
-            });
-
-            let totalCompleted = 0;
-
-            // Render categories
-            Object.keys(CATEGORY_MAP).forEach(catId => {
-                if (grouped[catId] && grouped[catId].length > 0) {
-                    const catInfo = CATEGORY_MAP[catId];
-                    const catItems = grouped[catId];
-                    const catName = appState.lang === 'he' ? catInfo.nameHe : catInfo.nameEn;
-
-                    const catCard = document.createElement('div');
-                    catCard.className = 'category-group';
-
-                    let itemsHtml = '';
-                    catItems.forEach(item => {
-                        if (item.completed) totalCompleted++;
-                        itemsHtml += `
-                            <li class="item-row ${item.completed ? 'completed' : ''}">
-                                <div class="item-main">
-                                    <div class="custom-checkbox" onclick="toggleItemCompletion('${item.id}')">
-                                        ${item.completed ? '<i class="fa-solid fa-check"></i>' : ''}
-                                    </div>
-                                    <span class="item-title">${escapeHtml(item.name)}</span>
-                                </div>
-                                <div class="item-controls">
-                                    <div class="quantity-control">
-                                        <button class="qty-btn" onclick="changeQuantity('${item.id}', -1)">-</button>
-                                        <span class="qty-value">${item.quantity}</span>
-                                        <button class="qty-btn" onclick="changeQuantity('${item.id}', 1)">+</button>
-                                    </div>
-                                    <button class="action-icon-btn" onclick="editItem('${item.id}')" title="Edit">
-                                        <i class="fa-solid fa-pen"></i>
-                                    </button>
-                                    <button class="action-icon-btn delete" onclick="deleteItem('${item.id}')" title="Delete">
-                                        <i class="fa-solid fa-trash-can"></i>
-                                    </button>
-                                </div>
-                            </li>
-                        `;
-                    });
-
-                    catCard.innerHTML = `
-                        <div class="category-header">
-                            <div class="category-header-title">
-                                <i class="fa-solid ${catInfo.icon}"></i>
-                                <span>${catName}</span>
-                            </div>
-                            <span class="category-count-badge">${catItems.length}</span>
-                        </div>
-                        <ul class="items-list">
-                            ${itemsHtml}
-                        </ul>
-                    `;
-
-                    container.appendChild(catCard);
-                }
-            });
-
-            updateProgress(totalCompleted, appState.items.length);
-        }
-
-        /* Progress Bar Update */
-        function updateProgress(completed, total) {
-            const counterLabel = document.getElementById('progress-counter');
-            const barFill = document.getElementById('progress-bar-fill');
-
-            counterLabel.innerText = `${completed}/${total}`;
-            const percentage = total > 0 ? (completed / total) * 100 : 0;
-            barFill.style.width = `${percentage}%`;
-        }
-
-        /* Modal & Purchase Completion Handlers */
-        function openFinishModal() {
-            document.getElementById('finish-modal').classList.add('active');
-            document.getElementById('total-amount-input').focus();
-        }
-
-        function closeFinishModal() {
-            document.getElementById('finish-modal').classList.remove('active');
-        }
-
-        function completeShoppingProcess() {
-            const amountInput = document.getElementById('total-amount-input');
-            const amountVal = parseFloat(amountInput.value) || 0;
-
-            const record = {
-                id: Date.now(),
-                name: appState.listName,
-                date: new Date().toISOString(),
-                totalItems: appState.items.length,
-                totalSpent: amountVal
-            };
-
-            appState.history.unshift(record);
-            
-            // Clear current list and reset metadata
-            appState.items = [];
-            appState.createdAt = new Date().toISOString();
-            appState.listName = appState.lang === 'he' ? 'הרשימה שלי' : 'My Shopping List';
-            
-            saveToStorage();
-            closeFinishModal();
-            amountInput.value = '';
-            
-            updateDateDisplay();
-            renderList();
-            renderHistory();
-
-            alert(appState.lang === 'he' ? 'הקנייה נשמרה בהצלחה בהיסטוריה!' : 'Purchase saved to history successfully!');
-        }
-
-        /* Render History List */
-        function renderHistory() {
-            const histContainer = document.getElementById('history-list-container');
-            histContainer.innerHTML = '';
-
-            if (appState.history.length === 0) {
-                histContainer.innerHTML = `
-                    <div style="text-align:center; color:var(--text-secondary); padding:20px;">
-                        ${TRANSLATIONS[appState.lang].emptyHistory}
-                    </div>
-                `;
-                return;
-            }
-
-            appState.history.forEach(item => {
-                const d = new Date(item.date).toLocaleDateString(appState.lang === 'he' ? 'he-IL' : 'en-US', {
-                    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
-                });
-
-                const row = document.createElement('div');
-                row.className = 'history-item';
-                row.innerHTML = `
-                    <div>
-                        <div style="font-weight:700; font-size:1.05rem;">${escapeHtml(item.name)}</div>
-                        <div style="color:var(--text-secondary); font-size:0.85rem;">${d} • ${item.totalItems} פריטים</div>
-                    </div>
-                    <div class="history-amount">₪${item.totalSpent.toFixed(2)}</div>
-                `;
-                histContainer.appendChild(row);
-            });
-        }
-
-        /* Security Utility */
-        function escapeHtml(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-        }
-    </script>
 </body>
 </html>
-```eof
-
-משימת עגלת הקניות שלך מוכנה! תוכל לשמור את הקוד כקובץ `index.html` ולהפעיל אותו ישירות בדפדפן או להעלות ל-GitHub Pages.
